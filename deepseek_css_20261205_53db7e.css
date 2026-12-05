@@ -1,0 +1,240 @@
+/* ============================
+   SVOBODA // OSINT — style.css
+   ============================ */
+
+:root {
+  --bg:   #000;
+  --fg:   #fff;
+  --dim:  #888;
+  --line: #333;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Courier New", monospace;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ---------- сканлайны ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ---------- фоновая иконка поиска ---------- */
+.bg-icon {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(70vw, 70vh);
+  height: min(70vw, 70vh);
+  opacity: 0.04;
+  z-index: 0;
+  pointer-events: none;
+  animation: spin 60s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ---------- контейнер ---------- */
+.wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- статус LIVE ---------- */
+.live {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); }
+  50%      { opacity: 0.3; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); }
+}
+
+/* ---------- заголовок ---------- */
+h1 {
+  font-size: clamp(32px, 7vw, 64px);
+  letter-spacing: 8px;
+  color: var(--fg);
+  margin: 0 0 8px;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+h1 span { animation: blink 1s step-end infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- телефон / терминал ---------- */
+.phone {
+  background: #0a0a0a;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 20px;
+  margin: 30px 0;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.05),
+              inset 0 0 20px rgba(255, 255, 255, 0.02);
+  position: relative;
+}
+
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 5px;
+  background: var(--line);
+  border-radius: 3px;
+}
+
+.phone-inner {
+  margin-top: 14px;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.phone-inner .prompt { color: #fff; }
+.phone-inner .ok     { color: #ccc; }
+.phone-inner .warn   { color: #fff; font-weight: bold; }
+.phone-inner .err    { color: #888; }
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: #fff;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+}
+
+/* ---------- интро ---------- */
+.intro {
+  font-size: 15px;
+  color: #ddd;
+  border-left: 2px solid #fff;
+  padding-left: 16px;
+  margin: 30px 0;
+}
+
+.intro b { color: #fff; }
+
+/* ---------- блок обо мне ---------- */
+.about {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 26px 24px;
+  margin: 30px 0;
+  background: #080808;
+  position: relative;
+}
+
+.about::before {
+  content: "// ABOUT_ME";
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: #000;
+  padding: 0 8px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--dim);
+}
+
+.about p      { margin: 0 0 14px; font-size: 15px; color: #ddd; }
+.about p:last-child { margin-bottom: 0; }
+
+.about .hl    { color: #fff; font-weight: bold; }
+
+.about .year {
+  display: inline-block;
+  border: 1px solid #fff;
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 13px;
+  margin: 0 2px;
+}
+
+/* ---------- связь ---------- */
+.contact {
+  border: 1px solid #fff;
+  border-radius: 8px;
+  padding: 24px;
+  margin: 40px 0 0;
+  text-align: center;
+  background: #0a0a0a;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.06);
+}
+
+.contact .title {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--dim);
+  margin-bottom: 14px;
+}
+
+.contact .link {
+  display: inline-block;
+  font-size: 22px;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 2px;
+  padding: 8px 18px;
+  border: 1px dashed #555;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.contact .link:hover {
+  background: #fff;
+  color: #000;
+  border-style: solid;
+}
+
+/* ---------- подвал ---------- */
+footer {
+  margin-top: 50px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--dim);
+  text-align: center;
+  letter-spacing: 1px;
+}
